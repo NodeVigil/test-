@@ -1,0 +1,29 @@
+name: Homebrew Install Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  brew-test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update Homebrew
+        run: brew update
+
+      - name: Tap cli-todo-app
+        run: brew tap gourangadassamrat/tap
+
+      - name: Install cli-todo-app via Homebrew
+        run: brew install cli-todo-app
+
+      - name: Verify installation
+        run: |
+          which todo-app
+          todo-app --help || true
